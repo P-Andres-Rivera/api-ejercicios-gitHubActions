@@ -3,7 +3,7 @@ name: Pruebas de Automatizacion
 on:
   push:
     branches:
-      - feature/pagos
+      - main
 
 jobs:
   prueba:
