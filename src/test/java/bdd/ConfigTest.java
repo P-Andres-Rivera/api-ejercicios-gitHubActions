@@ -9,9 +9,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ConfigTest {
     @Test
     void testParallel() {
-        Results results = Runner.path("classpath:bdd")
+        String tags = System.getProperty("tags");
+
+        Runner.Builder builder = Runner.path("classpath:bdd");
                 //.outputCucumberJson(true)
-                .parallel(5);
+
+        if (tags != null && !tags.trim().isEmpty()) {
+            builder = builder.tags(tags);
+        }
+
+        Results results = builder.parallel(5);
         assertEquals(0, results.getFailCount(), results.getErrorMessages());
     }
 }

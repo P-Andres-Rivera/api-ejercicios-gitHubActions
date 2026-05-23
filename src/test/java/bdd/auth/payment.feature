@@ -34,7 +34,7 @@ Feature: Payments
       And match response.data == '#notpresent'
 
     @pagarServicio @success
-      #test
+      #testgiad
     Scenario Outline: C003 - Pagar servicio con éxito
         * def requests = read('classpath:resources/json/requests.json')
         Given path 'api','payments'
