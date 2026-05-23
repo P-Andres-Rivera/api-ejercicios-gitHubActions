@@ -1,0 +1,36 @@
+name: Pruebas automáticas
+
+on:
+  push:
+    branches:
+      - main
+
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+
+    steps:
+      #Pasos
+        # 1. Clonar repositorio
+        # 2. Descargar herramientas necesarias
+        # 3. Descargar dependencias del proyecto
+        # 4. Ejecutar pruebas
+        # 5. Generar reporte de pruebas
+      - name: Clonar reposoitorio
+        uses:  actions/checkout@v6
+      - name: Configurar Java y Maven
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'zulu'
+          java-version: '11'
+      - name: Descargar dependencias del proyecto
+        run: mvn dependency:resolve
+      - name: Descarga dependencias y ejecuta pruebas
+        run: mvn clean verify
+      - name: Generar reporte de pruebas
+        run: mvn surefire-report:report
+      - name: Subir reporte de pruebas como artefacto
+        uses: actions/upload-artifact@v7
+
+

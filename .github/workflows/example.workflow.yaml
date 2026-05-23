@@ -1,0 +1,16 @@
+name: Pruebas de Automatizacion
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Imprimir consola
+        run: echo "Hola, esta es una prueba de automatizacion"
+
+
